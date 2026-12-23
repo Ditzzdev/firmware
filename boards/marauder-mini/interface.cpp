@@ -3,12 +3,12 @@
 #include "hal/inputs/buttons.h"
 #include <interface.h>
 
-#define SEL_BTN 34
+#define SEL_BTN 25
 
-#define DW_BTN 35
+#define DW_BTN 27
 #define L_BTN 13
-#define R_BTN 39
-#define UP_BTN 36
+#define R_BTN 26
+#define UP_BTN 14
 
 static DeviceButtons buttonsCfg() { return DeviceButtons{L_BTN, R_BTN, UP_BTN, DW_BTN, SEL_BTN}; }
 
@@ -18,11 +18,11 @@ static DeviceButtons buttonsCfg() { return DeviceButtons{L_BTN, R_BTN, UP_BTN, D
 ** Description:   initial setup for the device
 ***************************************************************************************/
 void _setup_gpio() {
-    bruceConfigPins.i2c_bus = {(gpio_num_t)33, (gpio_num_t)26}; // sda, scl (Grove)
-    bruceConfigPins.rfTx = 33;
-    bruceConfigPins.rfRx = 26;
+    bruceConfigPins.i2c_bus = {(gpio_num_t)33, (gpio_num_t)-1}; // sda, scl (Grove)
+    bruceConfigPins.rfTx = -1;
+    bruceConfigPins.rfRx = -1;
     bruceConfigPins.irTx = -1;
-    bruceConfigPins.irRx = 26;
+    bruceConfigPins.irRx = -1;
     bruceConfigPins.rotation = 0;
     bruceConfigPins.uart_bus = {(gpio_num_t)22, (gpio_num_t)21};   // rx, tx
     bruceConfigPins.gps_bus = {(gpio_num_t)22, (gpio_num_t)21};    // rx, tx
