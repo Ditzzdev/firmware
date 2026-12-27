@@ -3,12 +3,12 @@
 #include "hal/inputs/buttons.h"
 #include <interface.h>
 
-#define SEL_BTN 25
+#define SEL_BTN 21
 
-#define DW_BTN 27
-#define L_BTN 13
-#define R_BTN 26
-#define UP_BTN 14
+#define DW_BTN 17
+#define L_BTN 18
+#define R_BTN 19
+#define UP_BTN 16
 
 static DeviceButtons buttonsCfg() { return DeviceButtons{L_BTN, R_BTN, UP_BTN, DW_BTN, SEL_BTN}; }
 
@@ -24,23 +24,22 @@ void _setup_gpio() {
     bruceConfigPins.irTx = -1;
     bruceConfigPins.irRx = -1;
     bruceConfigPins.rotation = 0;
-    bruceConfigPins.uart_bus = {(gpio_num_t)22, (gpio_num_t)21};   // rx, tx
-    bruceConfigPins.gps_bus = {(gpio_num_t)22, (gpio_num_t)21};    // rx, tx
-    bruceConfigPins.badusb_bus = {(gpio_num_t)22, (gpio_num_t)21}; // rx, tx
+    bruceConfigPins.uart_bus = {(gpio_num_t)-1, (gpio_num_t)-1};   // rx, tx
+    bruceConfigPins.gps_bus = {(gpio_num_t)-1, (gpio_num_t)-1};    // rx, tx
+    bruceConfigPins.badusb_bus = {(gpio_num_t)-1, (gpio_num_t)-1}; // rx, tx
     // Board's default/generic SPI bus (used by drivers without their own bus, e.g. RC522-SPI)
-    bruceConfigPins.outer_bus = {(gpio_num_t)18, (gpio_num_t)19, (gpio_num_t)23, (gpio_num_t)1};
-    bruceConfigPins.PN532_bus = {(gpio_num_t)18, (gpio_num_t)19, (gpio_num_t)23, (gpio_num_t)1};
-    // CC1101/NRF24/SDCARD share the main SPI bus (sck=18, miso=19, mosi=23)
+        bruceConfigPins.outer_bus = {GPIO_NUM_NC, GPIO_NUM_NC, GPIO_NUM_NC, GPIO_NUM_NC};
+    bruceConfigPins.PN532_bus = {GPIO_NUM_NC, GPIO_NUM_NC, GPIO_NUM_NC, GPIO_NUM_NC};
     bruceConfigPins.CC1101_bus = {
-        (gpio_num_t)18, (gpio_num_t)19, (gpio_num_t)23, GPIO_NUM_NC, GPIO_NUM_NC, GPIO_NUM_NC
-    }; // sck,miso,mosi,cs,gdo0,gdo2
+        GPIO_NUM_NC, GPIO_NUM_NC, GPIO_NUM_NC, GPIO_NUM_NC, GPIO_NUM_NC, GPIO_NUM_NC
+    };
     bruceConfigPins.NRF24_bus = {
-        (gpio_num_t)18, (gpio_num_t)19, (gpio_num_t)23, GPIO_NUM_NC, GPIO_NUM_NC
-    }; // sck,miso,mosi,cs(ss),ce
+        GPIO_NUM_NC, GPIO_NUM_NC, GPIO_NUM_NC, GPIO_NUM_NC, GPIO_NUM_NC
+    };
     bruceConfigPins.SDCARD_bus = {
-        (gpio_num_t)18, (gpio_num_t)19, (gpio_num_t)23, (gpio_num_t)4
-    }; // sck,miso,mosi,cs
-
+        GPIO_NUM_NC, GPIO_NUM_NC, GPIO_NUM_NC, GPIO_NUM_NC
+    };
+    
     hal_buttons_init(buttonsCfg(), 5);
 
     bruceConfig.colorInverted = 0;
