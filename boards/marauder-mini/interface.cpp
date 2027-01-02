@@ -23,7 +23,7 @@ void _setup_gpio() {
     bruceConfigPins.rfRx = -1;
     bruceConfigPins.irTx = -1;
     bruceConfigPins.irRx = -1;
-    bruceConfigPins.rotation = 0;
+    bruceConfigPins.rotation = 1;
     bruceConfigPins.uart_bus = {(gpio_num_t)-1, (gpio_num_t)-1};   // rx, tx
     bruceConfigPins.gps_bus = {(gpio_num_t)-1, (gpio_num_t)-1};    // rx, tx
     bruceConfigPins.badusb_bus = {(gpio_num_t)-1, (gpio_num_t)-1}; // rx, tx
